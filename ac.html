@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>ZEOS açılıyor…</title>
+<style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#121a1b;color:#eef2f1;font:16px/1.5 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}main{width:min(420px,90vw);text-align:center}h1{font-size:22px;margin:0 0 8px}p{color:#a9b7b5;margin:0 0 22px}a{display:block;margin:10px 0;padding:14px;border-radius:12px;text-decoration:none;font-weight:600}.p{background:#8fd0c8;color:#0d1b1e}.s{border:1px solid #3a4a4a;color:#eef2f1}</style></head>
+<body><main><h1>ZEOS açılıyor…</h1><p id="t">Dosya ZEOS uygulamasında açılacak.</p><a class="p" id="app" href="#">ZEOS uygulamasında aç</a><a class="s" id="web" href="./">Tarayıcıda (web sürümü) aç</a></main>
+<script>
+(function(){var m=location.hash.match(/go=([A-Za-z0-9]+)/),id=m?m[1]:'',web=new URL('./'+(id?'#go='+id:''),location.href).href,and=/Android/i.test(navigator.userAgent);
+var app=and?'intent://go/'+id+'#Intent;scheme=zeos;package=com.hukuktakip.app;S.browser_fallback_url='+encodeURIComponent(web)+';end':'zeos://go/'+id;
+document.getElementById('app').href=app;document.getElementById('web').href=web;
+if(and){document.getElementById('t').textContent='Telefonda ZEOS uygulaması açılıyor. Açılmazsa aşağıdaki düğmeye dokunun.';location.href=app}
+else{document.getElementById('t').textContent='Bilgisayarda kurulu ZEOS programı açılıyor. Açılmazsa aşağıdaki düğmelerden birini seçin.';try{location.href=app}catch(e){}}
+})();
+</script></body></html>

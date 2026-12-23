@@ -1,0 +1,93 @@
+ZEOS (HUKUK FAALİYET TAKİBİ) — TELEFON VE BİLGİSAYAR İÇİN YAYIN PAKETİ
+================================================================
+
+Bu klasördeki dosyalar programı bir internet adresinden açılabilir hale getirir.
+Böylece aynı program bilgisayarda masaüstü uygulaması, telefonda uygulama olarak
+kurulabilir ve Google Drive üzerinden sürekli eşitlenir.
+
+Klasördeki dosyalar:
+  index.html            Programın kendisi
+  manifest.webmanifest  Uygulama olarak kurulabilmesi için tanım
+  sw.js                 İnternet yokken de açılabilmesi için
+  icon-192.png, icon-512.png  Uygulama simgeleri
+
+Gizlilik: Bu dosyalar herkese açık bir adreste durur ama içlerinde hiçbir veri
+yoktur. Verileriniz yalnızca cihazlarınızda ve kendi Google Drive'ınızda
+(yedek şifrenizle şifreli olarak) durur.
+
+
+1) PROGRAMI İNTERNETE KOYUN (GitHub Pages, ücretsiz)
+   - github.com'da hesap açın.
+   - "New repository" ile yeni bir depo oluşturun (ör. hukuk-takip), Public seçin.
+   - "Add file > Upload files" ile bu klasördeki TÜM dosyaları yükleyin.
+   - Settings > Pages > Branch: main > Save.
+   - Birkaç dakika sonra adresiniz: https://KULLANICIADI.github.io/hukuk-takip/
+
+2) GOOGLE DRIVE İZNİ (bir kez)
+   - console.cloud.google.com adresine gidin, yeni bir proje oluşturun.
+   - "API'ler ve Hizmetler > Kitaplık" > "Google Drive API" > Etkinleştir.
+   - "OAuth izin ekranı" > Harici > uygulama adı ve e-posta adresiniz.
+     "Test kullanıcıları" bölümüne kendi Gmail adresinizi ekleyin.
+   - "Kimlik bilgileri > Kimlik bilgisi oluştur > OAuth istemci kimliği"
+     > Web uygulaması.
+     "Yetkili JavaScript kaynakları": https://KULLANICIADI.github.io
+     > Oluştur. Çıkan istemci kimliğini (…apps.googleusercontent.com) kopyalayın.
+
+3) BİLGİSAYARDA
+   - Şu an kullandığınız programda: Ayarlar > Yedek indir (.hft dosyası).
+   - Yeni adresi Chrome'da açın > "Yedekten geri yükle" > yedek şifreniz.
+   - Ayarlar > "Telefon ve sürekli eşitleme" > istemci kimliğini yapıştırın
+     > "Google Drive'a bağlan".
+   - Adres çubuğunun sağındaki "Yükle" simgesiyle masaüstü uygulaması olarak kurun.
+
+4) TELEFONDA
+   - Chrome'da aynı adresi açın.
+   - Ayarlar'da AYNI yedek şifresini ve istemci kimliğini girin
+     > "Google Drive'a bağlan". Verileriniz Drive'dan gelir.
+   - Chrome menüsü > "Uygulamayı yükle" veya "Ana ekrana ekle".
+
+4b) IPHONE / IPAD'DE
+   - Safari'de aynı adresi açın (https://KULLANICIADI.github.io/hukuk-takip/).
+   - Alttaki Paylaş düğmesi > "Ana Ekrana Ekle" > Ekle.
+   - Programı HER ZAMAN ana ekrandaki simgeden açın. Safari sekmesinde açılan
+     sürüm ayrı bir depodur ve Safari 7 gün kullanılmayan sitelerin verisini
+     silebilir; ana ekran uygulaması bu kuraldan muaftır.
+   - Ayarlar'da AYNI yedek şifresini ve Google istemci kimliğini girin
+     > "Google Drive'a bağlan". Verileriniz Drive'dan gelir.
+   - Google giriş penceresi açılmazsa: Ayarlar > "Yedekten geri yükle" ile
+     Dosyalar uygulamasındaki Google Drive'dan HukukTakip-senkron.hft
+     dosyasını seçerek verileri alabilirsiniz.
+   - Sınırlar: Program kapalıyken hatırlatma bildirimi gelmez (iPhone, sunucu
+     olmadan zamanlanmış bildirime izin vermiyor); "Drive klasörü" yöntemi
+     iPhone'da yoktur, "Google Drive'a bağlan" yöntemi kullanılır.
+
+5) APK İSTERSENİZ (isteğe bağlı)
+   - pwabuilder.com > adresinizi girin > "Package for stores" > Android.
+   - İndirilen paketteki APK dosyasını telefona kurun
+     (bilinmeyen kaynaklardan yüklemeye izin vermeniz gerekebilir).
+
+
+6) MICROSOFT TO DO BAĞLANTISI (isteğe bağlı, bir kez)
+   - Program GitHub Pages adresinden açılıyor olmalı (1. adım).
+   - portal.azure.com adresine Microsoft hesabınızla girin. Hesabınızın dizini
+     yoksa ücretsiz Azure hesabı açmanız istenir; ücretsiz hesap yeterlidir.
+   - Aramaya "Uygulama kayıtları" (App registrations) yazın > "Yeni kayıt".
+   - Ad: Hukuk Takip. Hesap türü: "Herhangi bir kuruluş dizinindeki hesaplar ve
+     kişisel Microsoft hesapları".
+   - Yeniden yönlendirme URI'si: platform "Tek sayfalı uygulama (SPA)",
+     adres: https://KULLANICIADI.github.io/hukuk-takip/  (sondaki / ile birlikte)
+   - Kaydet. "Uygulama (istemci) kimliği"ni kopyalayın.
+   - Programda Ayarlar > Microsoft To Do > kimliği yapıştırın >
+     "Microsoft To Do'ya bağlan" > Microsoft hesabınızla izin verin.
+   - Telefonda da aynı kimlikle bir kez "Bağlan" deyin.
+   - Microsoft, tarayıcı uygulamalarının oturumunu yaklaşık 24 saatte bir
+     yeniletir; üstte "Microsoft'a bağlan" uyarısı çıkınca bir kez basmanız yeterli.
+
+Notlar:
+   - Google bağlantısı güvenlik gereği yaklaşık 1 saatte bir yenilenir. Program
+     açıldığında veya süre dolduğunda üstte "Bağlan ve eşitle" uyarısı çıkar;
+     bir kez basmanız yeterli.
+   - Drive'daki "Hukuk Takip" klasöründe HukukTakip-senkron.hft (eşitleme
+     dosyası) ve her gün bir HukukTakip-arsiv-YYYY-AA-GG.hft kopyası tutulur.
+   - Programı güncellediğimde yalnızca index.html dosyasını GitHub'da
+     değiştirmeniz yeterli olur.
